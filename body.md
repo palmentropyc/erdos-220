@@ -1,4 +1,4 @@
-**Status note:** Erdős Problem #220 ($S_2(n) \ll n^2/\phi(n)$ for all $n \ge 1$) was already solved affirmatively by Montgomery and Vaughan (1986) using high central moments and exponential sums with ineffective constants. This note gives a completely elementary, exponential-sum-free proof of four quantitative and structural theorems for reduced-residue gaps: the first explicit universal constant $C = 85$ for all $n \ge 1$, a uniform exponential-plus-stretched-exponential empty-window tail bound, the sharp asymptotic constant $\Gamma(\gamma+1)$ for all $\gamma \ge 1$, and the breakdown of exponential moments for primorials strictly below the $\mathrm{Exp}(1)$ radius at $\theta > e^\gamma/2$.
+**Status note:** Erdős Problem #220 ($S_2(n) \ll n^2/\phi(n)$ for all $n \ge 1$) was already solved affirmatively by Montgomery and Vaughan (1986) using high central moments and exponential sums, without explicit constants. This note gives a completely elementary, exponential-sum-free proof of four quantitative and structural theorems for reduced-residue gaps: the first explicit universal constant $C = 85$ for all $n \ge 1$, a uniform exponential-plus-stretched-exponential empty-window tail bound, the sharp asymptotic constant $\Gamma(\gamma+1)$ for all $\gamma \ge 1$, and the breakdown of exponential moments for primorials strictly below the $\mathrm{Exp}(1)$ radius at $\theta > e^\gamma/2$.
 
 ## Statement
 
@@ -8,7 +8,7 @@ For $n \ge 2$, let $1 = a_1 < \dots < a_{\phi(n)} = n - 1$ be the reduced residu
 
 - Hooley (1963, 1965): $F_\gamma(n) \ll_\gamma n^\gamma/\phi(n)^{\gamma-1}$ for $1 \le \gamma < 2$; $F_2(n) \ll n\log\log n$; limiting exponential distribution.
 - Hausman–Shapiro (1973): exact variance divisor formula for totatives in intervals of length $h$.
-- Montgomery–Vaughan (1986, *Ann. Math.*): $S_\gamma(n) \ll_\gamma n^\gamma/\phi(n)^{\gamma-1}$ for all $\gamma \ge 1$ via exponential sums ($N(n;h)/n \ll_k (h\delta)^{-k/2}$, ineffective constants); formalized existentially in Lean 4 (`plby/lean-proofs`).
+- Montgomery–Vaughan (1986, *Ann. Math.*): $S_\gamma(n) \ll_\gamma n^\gamma/\phi(n)^{\gamma-1}$ for all $\gamma \ge 1$ via exponential sums ($N(n;h)/n \ll_k (h\delta)^{-k/2}$, constants not computed); formalized existentially in Lean 4 (`plby/lean-proofs`).
 - Recent Dec 2026 works: `xiao-qiu-qiu/reduced-residues-poisson-lean` (TV bound to Poisson that degenerates for $H \ge p_{\max}$), Keraitis (Edgeworth expansions), Nouar (4th-moment asymptotics), Wakid (mixed gap products), Balsa (`bhidf1`, ratio records up to $1{,}021{,}020$), and Ameztoy (`ky67my`, exact $S_2(n)$ identities for two rough families). None gives an explicit universal constant $C$, uniform stretched-exponential tail bounds, or the MGF breakdown at $\theta > e^\gamma/2$.
 
 ## Result
@@ -17,7 +17,7 @@ All four theorems are proved from first principles (zero exponential/character s
 
 1. **Theorem 1 (Uniform Exponential + Stretched-Exponential Tail Bound):**
    - *(Explicit, hand + finite primes $\le 15{,}000$):* For every $n \ge 1$ and $h \ge 10^{20}$, $N(n; h)/n \le \exp(-0.20\, h\delta(n)) + e^{-2}/h^2$; and for every $h \ge 10^{80}$, $N(n; h)/n \le \exp(-0.20\, h\delta(n)) + 8\exp(-0.019\, h^{1/18})$.
-   - *(Sharp rate, pure hand):* For every $\epsilon \in (0, 1/2)$, there exist explicit $\kappa(\epsilon), c(\epsilon) > 0, H(\epsilon)$ such that for all $n \ge 1, h \ge H(\epsilon)$, $N(n; h)/n \le \exp(-(1-\epsilon)h\delta(n)) + \exp(-c(\epsilon) h^{\kappa(\epsilon)})$.
+   - *(Sharp rate, pure hand):* For every $\epsilon \in (0, 1/2)$, there exist computable $\kappa(\epsilon), c(\epsilon) > 0, H(\epsilon)$ such that for all $n \ge 1, h \ge H(\epsilon)$, $N(n; h)/n \le \exp(-(1-\epsilon)h\delta(n)) + \exp(-c(\epsilon) h^{\kappa(\epsilon)})$.
 2. **Theorem 2 (Explicit Universal Constant $C = 85$ for #220 & All $\gamma \ge 1$):** For every integer $n \ge 1$,
    $$S_2(n) \le F_2(n) \le 85\,\frac{n^2}{\phi(n)},$$
    and Theorem 1(1) gives an explicit $C(\gamma)$ for every real $\gamma \ge 1$.

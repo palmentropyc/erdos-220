@@ -17,7 +17,7 @@ $$N(n; h) := \#\bigl\{x \in \mathbb{Z}/n\mathbb{Z} : \gcd(x + j, n) > 1 \text{ f
 
 - **Hooley (1963, 1965)** proved $F_\gamma(n) \ll_\gamma n^\gamma/\phi(n)^{\gamma-1}$ for $1 \le \gamma < 2$, proved $F_2(n) \ll n \log\log n$, and studied the limiting exponential distribution of normalized gaps.
 - **Hausman and Shapiro (1973)** derived the explicit divisor formula for the variance of the number of reduced residues in an interval of length $h$.
-- **Montgomery and Vaughan (1986)** (*Ann. of Math.* 123, 311–333) proved Erdős Problem #220 for every $\gamma \ge 1$ via high central moments $M_k(q, h)$ and exponential sums, yielding polynomial tail decay $N(n; h)/n \ll_k (h\delta)^{-k/2}$ with ineffective implied constants. A Lean 4 formalization of the existential bound $\exists C > 0$ was completed in `plby/lean-proofs` (`https://github.com/plby/lean-proofs/blob/main/src/latest/ErdosProblems/Erdos220.lean`).
+- **Montgomery and Vaughan (1986)** (*Ann. of Math.* 123, 311–333) proved Erdős Problem #220 for every $\gamma \ge 1$ via high central moments $M_k(q, h)$ and exponential sums, yielding polynomial tail decay $N(n; h)/n \ll_k (h\delta)^{-k/2}$ with implied constants that are not computed. A Lean 4 formalization of the existential bound $\exists C > 0$ was completed in `plby/lean-proofs` (`https://github.com/plby/lean-proofs/blob/main/src/latest/ErdosProblems/Erdos220.lean`).
 - **Aryan (2013/2014)** (`https://arxiv.org/abs/1302.2296`) extended Montgomery–Vaughan's method to $k$-tuples of reduced residues.
 - **Banks, Ford, and Tao (2023/2025)** (`https://arxiv.org/abs/1908.08613`) analyzed maximal gaps in a random prime-sieve model connected to Granville's constant $2e^{-\gamma}$.
 - **Bloom and Kuperberg (2025/2026)** (`https://arxiv.org/abs/2312.09021`) proved near-optimal upper bounds for odd moments $M_k(q, h)$ of reduced residues in short intervals.
@@ -34,7 +34,7 @@ All four theorems below are proved completely from first principles (zero expone
    $$\frac{N(n; h)}{n} \le \exp\bigl(-0.20\, h\,\delta(n)\bigr) + \frac{e^{-2}}{h^2}.$$
    Moreover, for every integer $n \ge 1$ and every integer $h \ge 10^{80}$,
    $$\frac{N(n; h)}{n} \le \exp\bigl(-0.20\, h\,\delta(n)\bigr) + 8\exp\bigl(-0.019\, h^{1/18}\bigr).$$
-2. *(Sharp-rate version, proved by hand)*: For every $\epsilon \in (0, 1/2)$, there exist explicit constants $\kappa(\epsilon) > 0$, $c(\epsilon) > 0$, and $H(\epsilon) \ge 1$ such that for every integer $n \ge 1$ and every integer $h \ge H(\epsilon)$,
+2. *(Sharp-rate version, proved by hand)*: For every $\epsilon \in (0, 1/2)$, there exist constants $\kappa(\epsilon) > 0$, $c(\epsilon) > 0$, and $H(\epsilon) \ge 1$, computable in principle from the proof but not evaluated here, such that for every integer $n \ge 1$ and every integer $h \ge H(\epsilon)$,
    $$\frac{N(n; h)}{n} \le \exp\bigl(-(1 - \epsilon)\, h\,\delta(n)\bigr) + \exp\bigl(-c(\epsilon)\, h^{\kappa(\epsilon)}\bigr).$$
 
 **Theorem 2 (Explicit Universal Constant for Erdős Problem #220 and All $\gamma \ge 1$).**
@@ -57,7 +57,7 @@ In particular, any universal constant $C$ in Erdős Problem #220 satisfies $C \g
    In particular, for all sufficiently large $k$, $N(P_k; h_k) > P_k (1 - \delta_k)^{h_k}$, so the naive negative-correlation inequality $N(n; h) \le n(1 - \delta(n))^h$ fails for large primorials.
 2. Although every polynomial moment of $\delta(n) d_k$ converges to that of $\mathrm{Exp}(1)$ (Theorem 3), the exponential moment generating function diverges strictly below the $\mathrm{Exp}(1)$ radius of convergence $\theta = 1$: for every real $\theta > e^\gamma/2$,
    $$\lim_{k \to \infty} \frac{1}{\phi(P_k)} \sum_{j=1}^{\phi(P_k)} \exp\bigl(\theta\, \delta(P_k)\, d_j\bigr) = +\infty.$$
-3. By contrast, for every rough modulus $n \ge 2$ whose least prime factor satisfies $p_{\min}(n) > \omega(n)$, one has $N(n; h) \le n(1-\delta(n))^h$ for all $h \ge 1$, $F_2(n) \le (2 - \delta(n)) n^2/\phi(n)$, and
+3. By contrast (for squarefree $n$ of this kind the bound on $F_2$ below also follows from the exact formula for $S_2(n)$ in Ameztoy's note `ky67my` of 28 December 2026), for every rough modulus $n \ge 2$ whose least prime factor satisfies $p_{\min}(n) > \omega(n)$, one has $N(n; h) \le n(1-\delta(n))^h$ for all $h \ge 1$, $F_2(n) \le (2 - \delta(n)) n^2/\phi(n)$, and
    $$\frac{1}{\phi(n)} \sum_{j=1}^{\phi(n)} \exp\bigl(\theta\, \delta(n)\, d_j\bigr) \le \frac{1}{1 - \theta} < \infty \qquad \text{for every } \theta \in (0, 1).$$
 
 ---
@@ -210,8 +210,8 @@ For $y \ge 1000$, $(\log 4)(2 + 1/\log 1000) < 2.974 < 3.0$. Since $p > 1000 \im
 
 (3) Using $-\log(1 - x) = \sum_{k=1}^\infty \frac{x^k}{k} \le x + \frac{x^2}{1-x}$ at $x = 1/p$ gives $\log(1 - 1/p) \ge -\frac{1}{p} - \frac{1}{p(p-1)}$. Summing over $a < p \le b$ and applying (1) and (2) proves (3).
 
-(4) Direct exact rational computation over the $1{,}229$ primes $p \le 10{,}000$ (verified in both scripts) gives $\prod_{p \le 10000}(1 - 1/p) > 0.060885$. For $y = 10{,}000$, $0.060885 \log(10000) > 0.56 > 0.43$. For $y > 10{,}000$, multiplying by (3) with $a = 10{,}000$, $b = y$ gives
-$$\prod_{p \le y}\left(1 - \frac{1}{p}\right) \ge \frac{0.060885 \log(10000) \exp\bigl(-2.25/\log 10000 - 3.1/(10000\log 10000)\bigr)}{\log y} > \frac{0.439}{\log y} > \frac{0.43}{\log y}. \qquad \square$$
+(4) Direct exact rational computation over the $1{,}229$ primes $p \le 10{,}000$ (verified in both scripts) gives $\prod_{p \le 10000}(1 - 1/p) = 0.0608846\ldots > 0.06088$. For $y = 10{,}000$, $0.06088 \log(10000) > 0.56 > 0.43$. For $y > 10{,}000$, multiplying by (3) with $a = 10{,}000$, $b = y$ gives
+$$\prod_{p \le y}\left(1 - \frac{1}{p}\right) \ge \frac{0.06088 \log(10000) \exp\bigl(-2.25/\log 10000 - 3.1/(10000\log 10000)\bigr)}{\log y} > \frac{0.439}{\log y} > \frac{0.43}{\log y}. \qquad \square$$
 
 ---
 
@@ -257,7 +257,7 @@ Finally, if $Q_j \subseteq I_j$, then $S_j(Q_j) \le S_j(I_j)$, $\delta_j(Q_j) \g
 
 For (3), on each upper block $I_j = (z_j, z_{j-1}]$ ($z_j \ge 10{,}000$, $z_{j-1} \le z_j^2$), Lemma 4.4(1) and (3) give
 $$S_j \le \log 2 + \frac{2.25}{\log 10000} < 0.938, \qquad \delta_j \ge \exp\!\left(-0.938 - \frac{3.1}{10000\log 10000}\right) > 0.391.$$
-With $2 b_j = 2j + 2$, using $\sum_{k \ge 2j+2} \frac{S^k}{k!} \le \frac{S^{2j+2}}{(2j+2)!} \frac{1}{1 - S/(2j+3)}$ gives $\sum_{j=1}^{R_0} \tau_j < 0.105$. Adding the base block sums ($< 0.1959$ lower, factor $< 1.436$ upper) yields $\sum \tau < 0.3009$, hence $1 - (\sum \tau)e^{\sum \tau} > 0.594$, and $\prod (1+\tau) \le 1.436\, e^{0.105} < 1.60$.
+With $2 b_j = 2j + 2$, using $\sum_{k \ge 2j+2} \frac{S^k}{k!} \le \frac{S^{2j+2}}{(2j+2)!} \frac{1}{1 - S/(2j+3)}$ gives $\sum_{j=1}^{R_0} \tau_j < 0.105$. Adding the base block sums ($< 0.1959$ lower, factor $1.43655\ldots < 1.437$ upper) yields $\sum \tau < 0.3009$, hence $1 - (\sum \tau)e^{\sum \tau} > 0.594$, and $\prod (1+\tau) \le 1.437\, e^{0.105} < 1.60$.
 
 For the upper-block term counts $T_j$: since $z_{j-1} \ge 10{,}000$, at most $\lfloor z_{j-1}/2 \rfloor$ integers in $[1, z_{j-1}]$ are prime, so $m = |Q_j| \le z_{j-1}/2$. For any $r = 2b_j \ge 4$, if $m \le 1$ then $T_j \le 2 < z_{j-1}^r$, while if $m \ge 2$ then
 $$T_j \le \sum_{k=0}^r \frac{m^k}{k!} \le m^r \sum_{k=0}^r \frac{1}{k!} < e \left(\frac{z_{j-1}}{2}\right)^r < z_{j-1}^r$$
@@ -319,7 +319,7 @@ In every regime below, Lemma 5.2 guarantees $\mathbb{P}(\mathcal{G}_0^c) = 0$ de
 
 Now we verify the three regimes covering all $h \ge 10^{20}$ (all numerical constants below are certified in both `verify_primary.py` and the interval-arithmetic script `verify_independent.py`):
 
-1. **Regime 1 ($10^{20} \le h < 10^{24}$):** Set $y_0 = 5{,}000$, $\rho = 1.48$, and $(\epsilon_1, \dots, \epsilon_5) = (0.44, 0.24, 0.08, 0.04, 0.02)$. Since $5000^{1.48^5} > 10^{24}$, we have $K \le 5$. By Lemma 5.2(1), for all $h \ge 10^{20}$, $f_0 \ge 0.8059 - \frac{2.09\times 10^{15}}{10^{20} d_0(5000)} > 0.8058$, giving $\gamma_0 > 0.296 > 0.20$. Since $f_0$ increases and $\alpha_j$ decreases as $h$ grows across $[10^{20}, 10^{24})$, evaluating the uniform lower bounds at $h = 10^{20}$ gives $E_1 > 117.82$, $E_2 > 151.0$, $E_3 > 6525$, $E_4 > 10^7$, $E_5 > 10^{11}$. Meanwhile, for all $h < 10^{24}$, $2\log h + \log 5 + 2 < 114.14 < 117.82$. Thus $\sum_{j=1}^K e^{-E_j} \le 5 e^{-117.82} < e^{-2}/h^2$.
+1. **Regime 1 ($10^{20} \le h < 10^{24}$):** Set $y_0 = 5{,}000$, $\rho = 1.48$, and $(\epsilon_1, \dots, \epsilon_5) = (0.44, 0.24, 0.08, 0.04, 0.02)$. Since $5000^{1.48^5} > 10^{24}$, we have $K \le 5$. By Lemma 5.2(1), for all $h \ge 10^{20}$, $f_0 \ge 0.8060 - \frac{2.09\times 10^{15}}{10^{20} d_0(5000)} > 0.8056$ (the sieve factor of Lemma 5.2(1) before rounding is $0.80600\ldots$, and the scripts work with the unrounded value $f_0 = 0.80575\ldots$), giving $\gamma_0 > 0.296 > 0.20$. Since $f_0$ increases and $\alpha_j$ decreases as $h$ grows across $[10^{20}, 10^{24})$, evaluating the uniform lower bounds at $h = 10^{20}$ gives $E_1 > 117.82$, $E_2 > 151.0$, $E_3 > 6525$, $E_4 > 10^7$, $E_5 > 10^{11}$. (Here and in Regime 2, $\Delta_{j-1}^{\min}$ is taken from Lemma 4.4(3) with the exact product $d_0(y_0)$. Lemma 4.4(4) gives slightly smaller values, $E_2 > 150.8$ here and $E_2 > 1277$ in Regime 2, which are also sufficient.) Meanwhile, for all $h < 10^{24}$, $2\log h + \log 5 + 2 < 114.14 < 117.82$. Thus $\sum_{j=1}^K e^{-E_j} \le 5 e^{-117.82} < e^{-2}/h^2$.
 
 2. **Regime 2 ($10^{24} \le h < 10^{80}$):** Set $y_0 = 15{,}000$, $\rho = 1.55$, and $(\epsilon_1, \dots, \epsilon_7) = (0.44, 0.24, 0.08, 0.04, 0.02, 0.01, 0.005)$. Since $15000^{1.55^7} > 10^{80}$, we have $K \le 7$. By Lemma 5.2(2), $f_0 > 0.7265$ and $\gamma_0 > 0.263 > 0.20$ on $[10^{24}, 10^{80})$. Uniformly on $[10^{24}, 10^{80})$, $E_1 > 489.96$, $E_2 > 1319$, and $E_j > 10^5$ for $j \ge 3$, while $2\log h + \log 7 + 2 < 372.36 < 489.96$. Hence $\sum_{j=1}^K e^{-E_j} < e^{-2}/h^2$.
 
